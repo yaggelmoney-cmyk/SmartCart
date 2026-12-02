@@ -1,0 +1,269 @@
+/* ==========================================================================
+   SmartCart Landing Page — APK Config, Choreography & Single-Open FAQ
+   ========================================================================== */
+
+/**
+ * הגדרת קישור הורדת ה-APK במקום אחד מרכזי.
+ * ברגע שתזין כאן נתיב מקומי (למשל "./downloads/SmartCart.apk")
+ * או קישור ישיר (למשל מ-GitHub Releases), כל כפתורי ההורדה בדף
+ * יורידו את הקובץ ישירות בלחיצה.
+ */
+const SMARTCART_CONFIG = {
+  apkDownloadUrl: "", // Placeholder — הזן כאן את הקישור לקובץ ה-APK
+  apkFileName: "SmartCart.apk",
+  appVersion: "v1.0"
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  initDownloadLinks();
+  initPhoneShowcaseLoop();
+  initScrollProgressAndParallax();
+  initScrollReveals();
+  initFaqAccordion();
+  initMobileStickyBar();
+});
+
+/* --------------------------------------------------------------------------
+   1. Direct APK Download Links + Accessible Placeholder Modal
+   -------------------------------------------------------------------------- */
+function initDownloadLinks() {
+  document.querySelectorAll(".js-app-version").forEach((el) => {
+    el.textContent = SMARTCART_CONFIG.appVersion;
+  });
+
+  const triggers = document.querySelectorAll(".js-apk-download");
+  const modal = document.getElementById("apk-placeholder-modal");
+  const closeBtn = document.getElementById("modal-close-btn");
+  const confirmBtn = document.getElementById("modal-confirm-btn");
+  let lastFocused = null;
+
+  const hasApkUrl = Boolean(SMARTCART_CONFIG.apkDownloadUrl && SMARTCART_CONFIG.apkDownloadUrl.trim());
+
+  triggers.forEach((link) => {
+    if (hasApkUrl) {
+      link.setAttribute("href", SMARTCART_CONFIG.apkDownloadUrl.trim());
+      link.setAttribute("download", SMARTCART_CONFIG.apkFileName);
+    } else {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openModal(link);
+      });
+    }
+  });
+
+  function openModal(triggerEl) {
+    if (!modal) return;
+    lastFocused = triggerEl;
+    modal.hidden = false;
+    closeBtn?.focus();
+    document.addEventListener("keydown", handleModalKeydown);
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.removeEventListener("keydown", handleModalKeydown);
+    lastFocused?.focus();
+  }
+
+  function handleModalKeydown(event) {
+    if (event.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (event.key === "Tab" && modal) {
+      const focusable = modal.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  closeBtn?.addEventListener("click", closeModal);
+  confirmBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   2. Self-Playing Flagship Phone Showcase Choreography (3 Real App Screens)
+   -------------------------------------------------------------------------- */
+function initPhoneShowcaseLoop() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scenes = Array.from(document.querySelectorAll(".app-scene"));
+  const navItems = Array.from(document.querySelectorAll(".app-nav-item[data-nav]"));
+  const indicators = Array.from(document.querySelectorAll(".scene-pill[data-indicator]"));
+
+  const targetItem = document.getElementById("anim-target-item");
+  const targetCheck = document.getElementById("anim-target-check");
+  const targetTag = document.getElementById("anim-target-tag");
+  const progressText = document.getElementById("anim-progress-text");
+  const progressFill = document.getElementById("anim-progress-fill");
+  const toastText = document.getElementById("anim-toast-text");
+
+  if (!scenes.length || prefersReduced) return;
+
+  let currentScene = 0;
+  let subTimer = null;
+
+  function setCartCheckedState(checked) {
+    if (!targetItem || !targetCheck || !targetTag) return;
+    targetItem.classList.toggle("is-bought", checked);
+    targetCheck.innerHTML = checked
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+      : "";
+    targetTag.style.display = checked ? "block" : "none";
+    if (progressText) progressText.textContent = checked ? "3 מתוך 5 נקנו" : "2 מתוך 5 נקנו";
+    if (progressFill) progressFill.style.width = checked ? "60%" : "40%";
+    if (toastText) {
+      toastText.textContent = checked
+        ? 'סימנת "עגבניות שרי" — עודכן אצל דני'
+        : 'דני סימן "חלב 3%" כנקנה עכשיו';
+    }
+  }
+
+  function showScene(index) {
+    currentScene = index;
+    scenes.forEach((scene, idx) => scene.classList.toggle("is-active", idx === index));
+    indicators.forEach((pill, idx) => pill.classList.toggle("is-active", idx === index));
+    navItems.forEach((item) => {
+      item.classList.toggle("is-active", item.dataset.nav === String(index));
+    });
+
+    if (subTimer) window.clearTimeout(subTimer);
+
+    if (index === 0) {
+      setCartCheckedState(false);
+      subTimer = window.setTimeout(() => {
+        setCartCheckedState(true);
+      }, 1700);
+    }
+  }
+
+  showScene(0);
+  window.setInterval(() => {
+    const next = (currentScene + 1) % scenes.length;
+    showScene(next);
+  }, 4400);
+}
+
+/* --------------------------------------------------------------------------
+   3. Top RTL Scroll Progress Line + Subtle GPU Parallax on Hero Phone
+   -------------------------------------------------------------------------- */
+function initScrollProgressAndParallax() {
+  const progressBar = document.getElementById("scroll-progress-bar");
+  const phoneStage = document.getElementById("hero-phone-stage");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+
+    window.requestAnimationFrame(() => {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+
+      if (progressBar) {
+        progressBar.style.transform = `scaleX(${ratio})`;
+      }
+
+      if (phoneStage && !prefersReduced && window.innerWidth >= 960) {
+        const offset = Math.min(window.scrollY * 0.08, 42);
+        phoneStage.style.transform = `translate3d(0, ${offset}px, 0)`;
+      }
+
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/* --------------------------------------------------------------------------
+   4. Directional GPU Scroll Reveal Observer
+   -------------------------------------------------------------------------- */
+function initScrollReveals() {
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if (!revealEls.length) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.01, rootMargin: "0px 0px -10px 0px" }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   5. Single-Open FAQ Accordion (Strictly One Question Open at a Time)
+   -------------------------------------------------------------------------- */
+function initFaqAccordion() {
+  const items = Array.from(document.querySelectorAll(".faq-item"));
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", () => {
+      const isAlreadyOpen = item.classList.contains("is-open");
+
+      // Close all items first so at most one is ever open
+      items.forEach((other) => {
+        other.classList.remove("is-open");
+        const otherBtn = other.querySelector(".faq-trigger");
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      });
+
+      // If clicked item was closed, open it
+      if (!isAlreadyOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6. Mobile Sticky Bottom Download Bar (Appears after scrolling past Hero)
+   -------------------------------------------------------------------------- */
+function initMobileStickyBar() {
+  const bar = document.getElementById("mobile-sticky-bar");
+  const hero = document.getElementById("top");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        bar.classList.toggle("is-visible", !entry.isIntersecting);
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  observer.observe(hero);
+}

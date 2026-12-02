@@ -1,0 +1,13 @@
+# Protect original app archive, binaries, secrets, and local temp files
+SmartCart.zip
+logo SmartCart.png
+*.apk
+*.aab
+*.keystore
+*.jks
+google-services.json
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

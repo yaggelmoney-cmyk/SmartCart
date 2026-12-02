@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart — קניות לבית, בלי טלפונים מהסופר</title>
+  <meta name="description" content="SmartCart לאנדרואיד: סל קניות משותף שמתעדכן בזמן אמת, שיתוף קוד בוואטסאפ, עוזר AI שבונה רשימות ומפת סופרמרקטים קרובים.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+  <!-- RTL Scroll Progress Line -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="SmartCart דף הבית">
+        <img class="brand-logo" src="./assets/logo-smartcart.png" alt="לוגו SmartCart" width="40" height="40" fetchpriority="high">
+        <span class="brand-name" dir="ltr">SmartCart</span>
+      </a>
+
+      <nav aria-label="ניווט ראשי">
+        <ul class="nav-links">
+          <li><a href="#why-smartcart">לפני ואחרי</a></li>
+          <li><a href="#features">איך זה עובד</a></li>
+          <li><a href="#install-guide">התקנה</a></li>
+          <li><a href="#faq">שאלות נפוצות</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-download btn-nav js-apk-download" href="#download-apk" data-apk-trigger="header">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="m7 10 5 5 5-5"></path>
+          <path d="M5 20h14"></path>
+        </svg>
+        <span>הורדה לאנדרואיד</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Launch Stage (Zero Eyebrow Pill Clutter) -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            רשימת הקניות שכולם רואים <span class="hero-title-highlight">בזמן אמת!</span>
+          </h1>
+
+          <p class="hero-lead">
+            בלי הודעות מפוזרות בוואטסאפ ובלי לקנות חלב פעמיים. SmartCart מחברת את כל בני הבית לאותו סל קניות בסנכרון מיידי, בונה רשימות שלמות עם AI בשניות, ומנווטת אותך לסופר או לפארם הקרוב ביותר.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-download js-apk-download" href="#download-apk" data-apk-trigger="hero">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span>הורדה לאנדרואיד (<span class="ltr-isolate">APK · <span class="js-app-version">v1.0</span></span>)</span>
+            </a>
+
+            <a class="btn btn-ghost" href="#install-guide">
+              <span>איך מתקינים ב-<span class="ltr-isolate">30</span> שניות</span>
+            </a>
+          </div>
+
+          <div class="hero-proof-strip">
+            <span class="proof-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>סנכרון חי בין כל השותפים</span>
+            </span>
+            <span class="proof-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>עוזר AI לבניית רשימה בשניות</span>
+            </span>
+            <span class="proof-item">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>חינם לגמרי</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Animated Photorealistic Flagship Android Showcase (Non-Interactive Auto-Loop) -->
+        <div class="phone-stage" id="hero-phone-stage" aria-label="אנימציית הדגמה של מסכי אפליקציית SmartCart">
+          <div class="phone-assembly">
+            <div class="phone-chassis">
+              <div class="phone-viewport" aria-hidden="true">
+                <!-- Android Status Bar -->
+                <div class="android-status-bar">
+                  <span class="ltr-isolate">18:42</span>
+                  <span class="camera-punch"></span>
+                  <span class="status-icons">
+                    <span class="ltr-isolate">5G</span>
+                    <svg width="16" height="10" viewBox="0 0 20 12" fill="none"><rect x="0.75" y="0.75" width="16.5" height="10.5" rx="2.5" stroke="#171717" stroke-width="1.5"></rect><rect x="2.5" y="2.5" width="11" height="7" rx="1" fill="#16A36A"></rect><rect x="18.2" y="3.5" width="1.8" height="5" rx="0.8" fill="#171717"></rect></svg>
+                  </span>
+                </div>
+
+                <!-- 3 Real SmartCart App Scenes (Auto-Animated) -->
+                <div class="phone-scenes">
+                  <!-- SCENE 1: SelectedCartFragment -->
+                  <div class="app-scene is-active" data-scene="0">
+                    <div class="app-topbar">
+                      <div class="app-topbar-start">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        <span class="app-topbar-title">סל שישי בבית</span>
+                      </div>
+                      <div class="app-topbar-actions">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="19" r="1.4" fill="currentColor"></circle></svg>
+                      </div>
+                    </div>
+
+                    <div class="app-ai-shortcut">
+                      <span>הוסף מוצרים חכמים עם עוזר AI</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3l2 4.8L19 10l-5 2.2L12 17l-2-4.8L5 10l5-2.2L12 3z"></path></svg>
+                    </div>
+
+                    <div class="app-live-toast is-shown" id="anim-live-toast">
+                      <span class="app-live-dot"></span>
+                      <span id="anim-toast-text">דני סימן "חלב 3%" כנקנה עכשיו</span>
+                    </div>
+
+                    <div class="app-filter-row">
+                      <div class="app-tabs-mini">
+                        <span class="app-tab-pill is-selected">הכל</span>
+                        <span class="app-tab-pill">נשאר</span>
+                        <span class="app-tab-pill">נקנו</span>
+                      </div>
+                      <span class="app-progress-text" id="anim-progress-text">2 מתוך 5 נקנו</span>
+                    </div>
+
+                    <div class="app-progress-bar">
+                      <div class="app-progress-bar-fill" id="anim-progress-fill" style="width: 40%;"></div>
+                    </div>
+
+                    <div class="app-product-list">
+                      <div class="app-product-card" id="anim-target-item">
+                        <div class="app-product-start">
+                          <span class="app-checkbox" id="anim-target-check"></span>
+                          <div>
+                            <div class="app-product-name">עגבניות שרי</div>
+                            <span class="app-bought-tag" id="anim-target-tag" style="display: none;">נקנה על ידך</span>
+                          </div>
+                        </div>
+                        <span class="app-qty-stepper">1 יח'</span>
+                      </div>
+
+                      <div class="app-product-card">
+                        <div class="app-product-start">
+                          <span class="app-checkbox"></span>
+                          <div class="app-product-name">שמן זית כתית מעולה</div>
+                        </div>
+                        <span class="app-qty-stepper">1 יח'</span>
+                      </div>
+
+                      <div class="app-product-card">
+                        <div class="app-product-start">
+                          <span class="app-checkbox"></span>
+                          <div class="app-product-name">קוטג' 5% תנובה</div>
+                        </div>
+                        <span class="app-qty-stepper">2 יח'</span>
+                      </div>
+
+                      <div class="app-product-card is-bought">
+                        <div class="app-product-start">
+                          <span class="app-checkbox">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                          </span>
+                          <div>
+                            <div class="app-product-name">חלב 3%</div>
+                            <span class="app-bought-tag is-partner">נקנה ע"י דני</span>
+                          </div>
+                        </div>
+                        <span class="app-qty-stepper">2 יח'</span>
+                      </div>
+
+                      <div class="app-product-card is-bought">
+                        <div class="app-product-start">
+                          <span class="app-checkbox">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                          </span>
+                          <div>
+                            <div class="app-product-name">חלה טרייה לשבת</div>
+                            <span class="app-bought-tag">נקנה על ידך</span>
+                          </div>
+                        </div>
+                        <span class="app-qty-stepper">2 יח'</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCENE 2: AiGeneratorFragment -->
+                  <div class="app-scene" data-scene="1">
+                    <div class="app-topbar">
+                      <span class="app-topbar-title">עוזר AI לבניית רשימה</span>
+                      <span class="app-ai-cat">מוכן לסל</span>
+                    </div>
+
+                    <div class="app-ai-body">
+                      <div style="font-size: 11.5px; color: var(--ink-secondary);">תאר אירוע או ארוחה, וה-AI ירכיב את המצרכים:</div>
+
+                      <div class="app-ai-input">
+                        <span>ארוחת שישי ל-6 סועדים</span><span class="typing-cursor"></span>
+                      </div>
+
+                      <div class="app-ai-cta">נוצרה רשימה מותאמת לסל הפעיל</div>
+
+                      <div class="app-ai-result-card">
+                        <span>פילה סלמון טרי (1.2 ק"ג)</span>
+                        <span class="app-ai-cat">דגים</span>
+                      </div>
+                      <div class="app-ai-result-card">
+                        <span>חלות שבת טריות (2 יח')</span>
+                        <span class="app-ai-cat">מאפים</span>
+                      </div>
+                      <div class="app-ai-result-card">
+                        <span>עגבניות שרי ומלפפונים</span>
+                        <span class="app-ai-cat">ירקות</span>
+                      </div>
+                      <div class="app-ai-result-card">
+                        <span>טחינה גולמית ולימונים</span>
+                        <span class="app-ai-cat">מזווה</span>
+                      </div>
+                      <div class="app-ai-result-card">
+                        <span>יין אדום יבש</span>
+                        <span class="app-ai-cat">שתייה</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCENE 3: NearbyStoresFragment -->
+                  <div class="app-scene" data-scene="2">
+                    <div class="app-stores-head">
+                      <div class="app-topbar-title">חנויות באזור</div>
+                      <div class="app-stores-chips">
+                        <span class="app-tab-pill is-selected">הכל</span>
+                        <span class="app-tab-pill">סופרמרקטים</span>
+                        <span class="app-tab-pill">מכולות</span>
+                        <span class="app-tab-pill">פארם</span>
+                      </div>
+                    </div>
+
+                    <div class="app-map-box">
+                      <svg viewBox="0 0 300 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                        <rect width="300" height="210" fill="#EBF1ED"></rect>
+                        <path d="M0 54 L300 36 M0 148 L300 132 M78 0 L96 210 M216 0 L198 210" stroke="#FFFFFF" stroke-width="10"></path>
+                        <path d="M0 100 L300 106 M146 0 L154 210" stroke="#D8E3DC" stroke-width="5"></path>
+                        <circle cx="88" cy="48" r="7" fill="#16A36A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                        <circle cx="220" cy="68" r="7" fill="#16A36A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                        <circle cx="196" cy="160" r="7" fill="#16A36A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                        <circle cx="150" cy="105" r="7" fill="#171717" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                      </svg>
+                      <span class="radar-ping"></span>
+                    </div>
+
+                    <div class="app-product-list">
+                      <div class="app-product-card">
+                        <div>
+                          <div class="app-product-name">שופרסל אקספרס</div>
+                          <span class="app-bought-tag is-partner">סופרמרקט · פתוח עכשיו</span>
+                        </div>
+                        <span class="app-ai-cat ltr-isolate">320m</span>
+                      </div>
+                      <div class="app-product-card">
+                        <div>
+                          <div class="app-product-name">סופר-פארם השכונתי</div>
+                          <span class="app-bought-tag is-partner">בית מרקחת · פתוח עכשיו</span>
+                        </div>
+                        <span class="app-ai-cat ltr-isolate">480m</span>
+                      </div>
+                      <div class="app-product-card">
+                        <div>
+                          <div class="app-product-name">מכולת אבן גבירול</div>
+                          <span class="app-bought-tag is-partner">מכולת · פתוח עכשיו</span>
+                        </div>
+                        <span class="app-ai-cat ltr-isolate">610m</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Real 5-Tab Android Bottom Navigation Bar -->
+                <div class="app-bottom-nav">
+                  <div class="app-nav-item" data-nav="home">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    <span>בית</span>
+                  </div>
+                  <div class="app-nav-item is-active" data-nav="0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M3 4h2l2.4 10.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L21 8H7"></path></svg>
+                    <span>הסל שלי</span>
+                  </div>
+                  <div class="app-nav-item" data-nav="1">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 4.8L19 10l-5 2.2L12 17l-2-4.8L5 10l5-2.2L12 3z"></path></svg>
+                    <span>עוזר AI</span>
+                  </div>
+                  <div class="app-nav-item" data-nav="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21z"></path><circle cx="12" cy="10.5" r="2"></circle></svg>
+                    <span>חנויות</span>
+                  </div>
+                  <div class="app-nav-item" data-nav="profile">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span>פרופיל</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passive Scene Progress Strip -->
+          <div class="scene-indicators" aria-hidden="true">
+            <span class="scene-pill is-active" data-indicator="0">
+              <span class="scene-pill-bar"></span>
+              <span>סל משותף חי</span>
+            </span>
+            <span class="scene-pill" data-indicator="1">
+              <span class="scene-pill-bar"></span>
+              <span>עוזר AI</span>
+            </span>
+            <span class="scene-pill" data-indicator="2">
+              <span class="scene-pill-bar"></span>
+              <span>חנויות באזור</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Problem vs. SmartCart High-Contrast Band -->
+    <section class="contrast-section" id="why-smartcart">
+      <div class="container">
+        <div class="contrast-header" data-reveal>
+          <p class="kicker-light">לפני ואחרי</p>
+          <h2 class="contrast-title">תרגישו את ההבדל כבר בקנייה של שישי</h2>
+          <p class="contrast-sub">המעבר מקבוצת וואטסאפ מבולגנת לסל אחד מסונכרן חוסך זמן, כסף ועצבים בכל שבוע מחדש.</p>
+        </div>
+
+        <div class="contrast-grid">
+          <article class="contrast-card" data-reveal="from-start" data-reveal-delay="1">
+            <div class="contrast-card-label is-old">
+              <span>בלי SmartCart</span>
+            </div>
+            <ul class="contrast-list">
+              <li>
+                <span class="contrast-icon is-x" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </span>
+                <span><strong>הודעות נבלעות בצ'אט:</strong> גוללים עשר דקות אחורה ליד המקרר בסופר כדי למצוא מה ביקשו בבוקר.</span>
+              </li>
+              <li>
+                <span class="contrast-icon is-x" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </span>
+                <span><strong>קונים את אותו דבר פעמיים:</strong> חוזרים הביתה עם ארבעה קרטוני חלב כי אף אחד לא עדכן שקנה.</span>
+              </li>
+              <li>
+                <span class="contrast-icon is-x" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </span>
+                <span><strong>שוכחים דווקא את מה שהכי צריך:</strong> בונים רשימה מאפס לפני אירוח ומגלים ברגע האחרון שחסר מצרך בסיסי.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="contrast-card is-smartcart" data-reveal="from-end" data-reveal-delay="2">
+            <div class="contrast-card-label is-new">
+              <span>עם SmartCart</span>
+            </div>
+            <ul class="contrast-list">
+              <li>
+                <span class="contrast-icon is-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>מסמנים פעם אחת — כולם רואים:</strong> כל מוצר שנכנס לעגלה נמחק אצל כל השותפים באותה שנייה.</span>
+              </li>
+              <li>
+                <span class="contrast-icon is-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>שולחים קוד בוואטסאפ וזהו:</strong> מצרפים בן זוג, משפחה או שותפים לדירה לסל משותף תוך שניות.</span>
+              </li>
+              <li>
+                <span class="contrast-icon is-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>ה-AI סוגר לך את הפינה:</strong> כותבים מה מבשלים או את מי מארחים, והרשימה נבנית לבד ונוספת לסל.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Asymmetric Bento Feature Architecture -->
+    <section class="section" id="features">
+      <div class="container">
+        <div data-reveal>
+          <p class="section-kicker">איך זה עובד בפועל</p>
+          <h2 class="section-title">שלושה דברים שסוגרים לך את הקניות</h2>
+          <p class="section-desc">בלי תפריטים מיותרים ובלי ללמוד אפליקציה חדשה. פותחים, מוסיפים ויוצאים מהסופר.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Wide Panel 1: Shared Cart + WhatsApp Code -->
+          <article class="bento-panel bento-wide" data-reveal="scale">
+            <div>
+              <span class="bento-tag">סל משותף בזמן אמת</span>
+              <h3 class="bento-title">שולחים קוד בוואטסאפ. כל הבית באותו סל.</h3>
+              <p class="bento-copy">
+                מישהו הוסיף ביצים מהעבודה? מישהי סימנה חלב בסופר? הכל מתעדכן מול העיניים עם חיווי ברור מי קנה מה ומד התקדמות שמראה כמה עוד נשאר עד הקופה.
+              </p>
+              <a class="btn btn-charcoal btn-nav js-apk-download" href="#download-apk" data-apk-trigger="bento-sync">
+                <span>להורדת SmartCart</span>
+              </a>
+            </div>
+
+            <div class="wa-stage" aria-label="דוגמת שיתוף קוד הצטרפות בוואטסאפ">
+              <div class="wa-message">
+                <strong>הודעת שיתוף מוכנה לוואטסאפ</strong><br>
+                היי, בוא ננהל רשימת קניות משותפת באפליקציית SmartCart.<br>
+                סל: <strong>סל שבועי — הבית</strong>
+                <div class="wa-code-strip">
+                  <span style="font-size: 13px; color: var(--ink-secondary);">קוד הצטרפות לסל</span>
+                  <span class="wa-code-val ltr-isolate">SC-4829</span>
+                </div>
+              </div>
+
+              <div class="wa-sync-row">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">חיווי על כל פריט</span>
+                  <span class="mini-stat-value">נקנה על ידך / ע"י השותף</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">שליחה גם כטקסט</span>
+                  <span class="mini-stat-value">ייצוא הרשימה בלחיצה</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Half Panel 2: AI Smart Generator -->
+          <article class="bento-panel bento-half-start" data-reveal="from-start" data-reveal-delay="1">
+            <span class="bento-tag">עוזר AI</span>
+            <h3 class="bento-title">רושמים "על האש ל-8". מקבלים סל מוכן.</h3>
+            <p class="bento-copy">
+              בלי לשבור את הראש לפני שבת או אירוח. כותבים בשורה אחת מה מתכננים, בוחרים מה באמת חסר בבית ומוסיפים ישר לסל הפעיל.
+            </p>
+
+            <div class="ai-flow-box">
+              <div class="ai-prompt-chip">"על האש בשבת ל-8 חברים כולל סלטים ושתייה"</div>
+              <div class="ai-generated-list">
+                <span class="ai-gen-pill">סטייק אנטריקוט וקבבים</span>
+                <span class="ai-gen-pill">פיתות טריות</span>
+                <span class="ai-gen-pill">חומוס, טחינה ומטבוחה</span>
+                <span class="ai-gen-pill">פחמים ומדליק פחמים</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Half Panel 3: Nearby Stores Map -->
+          <article class="bento-panel bento-half-end" data-reveal="from-end" data-reveal-delay="2">
+            <span class="bento-tag">חנויות באזור</span>
+            <h3 class="bento-title">איזה סופר פתוח הכי קרוב עכשיו</h3>
+            <p class="bento-copy">
+              מפה מובנית עם סופרמרקטים, מכולות ובתי מרקחת סביבך — מסודרים לפי מרחק ועם סינון מהיר לפי סוג החנות.
+            </p>
+
+            <div class="map-preview-stage" aria-hidden="true">
+              <svg viewBox="0 0 480 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                <rect width="480" height="220" fill="#EBF1ED"></rect>
+                <path d="M0 64 L480 42 M0 162 L480 144 M124 0 L150 220 M340 0 L318 220" stroke="#FFFFFF" stroke-width="12"></path>
+                <path d="M0 112 L480 120 M236 0 L248 220" stroke="#D8E3DC" stroke-width="6"></path>
+                <circle cx="242" cy="116" r="8" fill="#171717" stroke="#FFFFFF" stroke-width="3"></circle>
+              </svg>
+              <span class="map-chip-pin" style="inset-block-start: 22px; inset-inline-start: 20px;">
+                <span>שופרסל אקספרס</span>
+                <span class="map-chip-dist ltr-isolate">320m</span>
+              </span>
+              <span class="map-chip-pin" style="inset-block-end: 22px; inset-inline-end: 20px;">
+                <span>סופר-פארם</span>
+                <span class="map-chip-dist ltr-isolate">480m</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Direct APK Install Guide -->
+    <section class="section section-subtle" id="install-guide">
+      <div class="container">
+        <div data-reveal>
+          <p class="section-kicker">התקנה מהירה</p>
+          <h2 class="section-title">שלושה צעדים וזה על הטלפון</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card" data-reveal data-reveal-delay="1">
+            <div class="step-index ltr-isolate">01</div>
+            <h3 class="step-title">מורידים את הקובץ</h3>
+            <p class="step-desc">לוחצים על כפתור ההורדה ושומרים את <span class="ltr-isolate">SmartCart.apk</span> במכשיר.</p>
+          </li>
+          <li class="step-card" data-reveal data-reveal-delay="2">
+            <div class="step-index ltr-isolate">02</div>
+            <h3 class="step-title">מאשרים התקנה</h3>
+            <p class="step-desc">פותחים את הקובץ מההתראות ומאשרים התקנה באנדרואיד בלחיצה אחת.</p>
+          </li>
+          <li class="step-card" data-reveal data-reveal-delay="3">
+            <div class="step-index ltr-isolate">03</div>
+            <h3 class="step-title">פותחים סל ומשתפים</h3>
+            <p class="step-desc">יוצרים סל ראשון, שולחים קוד בוואטסאפ ומתחילים לסמן יחד בזמן אמת.</p>
+          </li>
+        </ol>
+
+        <div class="install-notice" data-reveal>
+          <span class="install-notice-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M12 8v4"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <div>
+            <strong class="install-notice-title">הופיעה אזהרת אבטחה של <span class="ltr-isolate">Google Play Protect</span>?</strong>
+            <p class="install-notice-text">זו התראה רגילה של אנדרואיד עבור אפליקציות שמותקנות ישירות מקובץ <span class="ltr-isolate">APK</span> מחוץ לחנות. פשוט לחצו על <strong>«פרטים נוספים»</strong> ואז על <strong>«התקן בכל זאת»</strong> כדי להשלים את ההתקנה.</p>
+          </div>
+        </div>
+
+        <div class="install-cta-row" data-reveal>
+          <a class="btn btn-download js-apk-download" href="#download-apk" data-apk-trigger="install">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            <span>הורדת <span class="ltr-isolate">SmartCart.apk (<span class="js-app-version">v1.0</span>)</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4B: Single-Open FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div data-reveal>
+          <p class="section-kicker">שאלות נפוצות</p>
+          <h2 class="section-title">כל מה שרציתם לדעת לפני שמורידים</h2>
+          <p class="section-desc">תשובות קצרות וישירות — בלי אותיות קטנות.</p>
+        </div>
+
+        <div class="faq-list" data-reveal="scale" data-reveal-delay="1">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>למה ההורדה היא כקובץ APK ולא מחנות האפליקציות?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="faq-panel-wrap" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel">
+                <p class="faq-answer">הפצה ישירה כקובץ APK מאפשרת להוריד את הגרסה העדכנית ביותר ישר למכשיר האנדרואיד בלי המתנה לאישורי חנות ובלי מתווכים. ההתקנה לוקחת פחות מחצי דקה.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>האם גם השותף או המשפחה חייבים את האפליקציה?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="faq-panel-wrap" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel">
+                <p class="faq-answer">לסנכרון חי בזמן אמת כל אחד מצטרף עם קוד הסל שקיבל בוואטסאפ. ואם מישהו עדיין לא התקין — אפשר לשלוח לו בלחיצה אחת את כל הרשימה כטקסט מסודר לוואטסאפ.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>האפליקציה באמת חינמית לגמרי?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="faq-panel-wrap" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel">
+                <p class="faq-answer">כן. ההורדה, ניהול הסלים המשותפים, עוזר ה-AI ומפת החנויות הקרובות זמינים בחינם וללא מנוי.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span>איך עוזר ה-AI בונה את רשימת הקניות?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="faq-panel-wrap" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel">
+                <p class="faq-answer">כותבים בשפה חופשית מה מתכננים — למשל "ארוחת שישי ל-6 סועדים" או "פסטה שמנת פטריות". ה-AI מציע רשימת מצרכים מדויקת, ואתם מסמנים רק מה שחסר ומוסיפים ישירות לסל הפעיל.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+              <span>אפשר לנהל כמה רשימות במקביל?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+            <div class="faq-panel-wrap" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="faq-panel">
+                <p class="faq-answer">בוודאי. אפשר להפריד בין סל שבועי לבית, קניות לפארם, טיול עם חברים או אירוח לחג — לכל סל יש קוד שיתוף נפרד משלו.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Flagship Architectural Final Conversion Closer -->
+    <section class="final-cta-section" id="download-apk">
+      <div class="container">
+        <div class="final-cta-card" data-reveal="scale">
+          <div class="final-cta-logo-wrap">
+            <img class="final-cta-logo" src="./assets/logo-smartcart.png" alt="לוגו SmartCart" width="68" height="68" loading="lazy">
+          </div>
+
+          <h2 class="final-cta-title">הגיע הזמן לצאת מהסופר בחצי מהזמן.</h2>
+
+          <p class="final-cta-desc">
+            מורידים את SmartCart לאנדרואיד, שולחים קוד הצטרפות בוואטסאפ ומסדרים את הקניות של הבית כבר היום.
+          </p>
+
+          <a class="btn btn-download final-cta-btn js-apk-download" href="#download-apk" data-apk-trigger="footer">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            <span>הורדת SmartCart (<span class="ltr-isolate">APK · <span class="js-app-version">v1.0</span></span>)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong dir="ltr">SmartCart</strong> · רשימת קניות משותפת וחכמה לאנדרואיד</span>
+      <div class="footer-links">
+        <a href="#why-smartcart">לפני ואחרי</a>
+        <a href="#features">איך זה עובד</a>
+        <a href="#install-guide">התקנה</a>
+        <a href="#faq">שאלות נפוצות</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Download Bar -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="הורדה מהירה לאנדרואיד">
+    <div class="mobile-sticky-info">
+      <img src="./assets/logo-smartcart.png" alt="" width="34" height="34" aria-hidden="true">
+      <div>
+        <span class="mobile-sticky-title" dir="ltr">SmartCart</span>
+        <span class="mobile-sticky-sub">הורדה ישירה לאנדרואיד</span>
+      </div>
+    </div>
+    <a class="btn btn-download js-apk-download" href="#download-apk" data-apk-trigger="mobile-sticky">הורדה</a>
+  </div>
+
+  <!-- Accessible APK Placeholder Modal (Shown only while apkDownloadUrl is empty) -->
+  <div class="modal-backdrop" id="apk-placeholder-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">קישור הורדת ה-<span class="ltr-isolate">APK</span> ממתין לחיבור</h3>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="סגור חלון">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>כל כפתורי ההורדה בדף מוכנים לפעולה. כדי לחבר את קובץ ה-APK שלך, עדכן את <code class="ltr-isolate">apkDownloadUrl</code> בראש הקובץ <code class="ltr-isolate">docs/js/app.js</code>:</p>
+        <code class="modal-code">apkDownloadUrl: "./downloads/SmartCart.apk"</code>
+      </div>
+      <button type="button" class="btn btn-charcoal btn-nav" id="modal-confirm-btn">הבנתי, סגור</button>
+    </div>
+  </div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
