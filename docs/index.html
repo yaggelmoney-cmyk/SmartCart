@@ -108,7 +108,7 @@
           <div class="hero-proof-strip">
             <span class="proof-item">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>סנכרון חי בין כל השותפים</span>
+              <span>סנכרון חי בין בני הבית וההורים</span>
             </span>
             <span class="proof-item">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -116,9 +116,13 @@
             </span>
             <span class="proof-item">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>חינם לגמרי</span>
+              <span>חינם לגמרי · ללא פרסומות</span>
             </span>
           </div>
+
+          <p class="hero-trust-note">
+            קובץ קליל (<span class="ltr-isolate">3.2 MB</span>) · התקנה ישירה לאנדרואיד ב-30 שניות · אפשר גם לייצא רשימה לוואטסאפ בלחיצה
+          </p>
         </div>
 
         <!-- Animated Photorealistic Flagship Android Showcase (Non-Interactive Auto-Loop) -->
@@ -425,6 +429,12 @@
                 </span>
                 <span><strong>ה-AI סוגר לך את הפינה:</strong> כותבים מה מבשלים או את מי מארחים, והרשימה נבנית לבד ונוספת לסל.</span>
               </li>
+              <li>
+                <span class="contrast-icon is-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span><strong>נוח גם להורים ולכל הבית:</strong> ממשק נקי וברור בעברית — ואם מישהו עדיין לא התקין, שולחים לו את הרשימה המסודרת לוואטסאפ בלחיצה.</span>
+              </li>
             </ul>
           </article>
         </div>
@@ -487,8 +497,13 @@
             </p>
 
             <div class="ai-flow-box">
-              <div class="ai-prompt-chip">"על האש בשבת ל-8 חברים כולל סלטים ושתייה"</div>
-              <div class="ai-generated-list">
+              <div class="ai-demo-tabs" role="tablist" aria-label="דוגמאות תרחישים לעוזר AI">
+                <button type="button" class="ai-demo-tab is-active" role="tab" aria-selected="true" data-ai-preset="bbq">על האש ל-8</button>
+                <button type="button" class="ai-demo-tab" role="tab" aria-selected="false" data-ai-preset="shabbat">ארוחת שישי</button>
+                <button type="button" class="ai-demo-tab" role="tab" aria-selected="false" data-ai-preset="weekly">קנייה שבועית</button>
+              </div>
+              <div class="ai-prompt-chip" id="ai-demo-prompt">"על האש בשבת ל-8 חברים כולל סלטים ושתייה"</div>
+              <div class="ai-generated-list" id="ai-demo-results">
                 <span class="ai-gen-pill">סטייק אנטריקוט וקבבים</span>
                 <span class="ai-gen-pill">פיתות טריות</span>
                 <span class="ai-gen-pill">חומוס, טחינה ומטבוחה</span>
@@ -522,6 +537,31 @@
               </span>
             </div>
           </article>
+        </div>
+
+        <!-- Family & Everyday Use-Case Strip -->
+        <div class="usecases-block" data-reveal>
+          <div class="usecases-head">
+            <h3 class="usecases-title">איך SmartCart עוזרת לכל אחד בבית</h3>
+            <p class="usecases-sub">מסל קניות משותף עם ההורים ועד ארגון קנייה לחברים — הכל נשאר מסודר במקום אחד.</p>
+          </div>
+          <div class="usecases-grid">
+            <article class="usecase-card">
+              <span class="usecase-badge">משפחה והורים</span>
+              <h4>שקט נפשי בקניות של הבית</h4>
+              <p>ההורים, בני הזוג והילדים מוסיפים מה שחסר ישר מהטלפון. מי שיוצא לסופר רואה רשימה אחת ברורה ונקייה — בלי טלפונים מיותרים מהמעבר של החלב.</p>
+            </article>
+            <article class="usecase-card">
+              <span class="usecase-badge">זוגות ושגרה</span>
+              <h4>אפס כפילויות, חצי מהזמן</h4>
+              <p>אחד קונה בדרך מהעבודה והשני בערב? כל פריט שסומן כנקנה מתעדכן אצל כולם באותה שנייה, עם סימון ברור מי כבר אסף מה.</p>
+            </article>
+            <article class="usecase-card">
+              <span class="usecase-badge">אירוח וטיולים</span>
+              <h4>רשימה מוכנה בשניות עם AI</h4>
+              <p>פותחים סל נפרד לשבת, לחג או לטיול, כותבים בשורה אחת כמה סועדים יש — ומקבלים רשימת מצרכים מוכנה לשיתוף בוואטסאפ.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -681,10 +721,10 @@
             <img class="final-cta-logo" src="./assets/logo-smartcart.png" alt="לוגו SmartCart" width="68" height="68" loading="lazy">
           </div>
 
-          <h2 class="final-cta-title">הגיע הזמן לצאת מהסופר בחצי מהזמן.</h2>
+          <h2 class="final-cta-title">הגיע הזמן לנהל את הקניות של כל הבית בלי בלגן.</h2>
 
           <p class="final-cta-desc">
-            מורידים את SmartCart לאנדרואיד, שולחים קוד הצטרפות בוואטסאפ ומסדרים את הקניות של הבית כבר היום.
+            מורידים את SmartCart לאנדרואיד תוך 30 שניות, שולחים קוד הצטרפות לבני הבית וההורים בוואטסאפ — ויוצאים מהסופר בחצי מהזמן.
           </p>
 
           <div class="final-cta-actions-row">
@@ -769,6 +809,22 @@
         <code class="modal-code">apkDownloadUrl: "./downloads/SmartCart.apk"</code>
       </div>
       <button type="button" class="btn btn-charcoal btn-nav" id="modal-confirm-btn">הבנתי, סגור</button>
+    </div>
+  </div>
+
+  <!-- Post-Click APK Download Helper Toast -->
+  <div class="download-toast" id="download-toast" role="status" aria-live="polite" hidden>
+    <div class="download-toast-body">
+      <strong class="download-toast-title">ההורדה החלה (<span class="ltr-isolate">SmartCart.apk</span>)</strong>
+      <p class="download-toast-sub">פתחו את הקובץ מווילון ההתראות ואשרו התקנה. צריכים עזרה קצרה?</p>
+    </div>
+    <div class="download-toast-actions">
+      <a class="btn btn-download download-toast-btn js-nav-scroll" href="#install-guide" id="download-toast-guide">למדריך ההתקנה</a>
+      <button type="button" class="modal-close" id="download-toast-close" aria-label="סגור הודעה">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
   </div>
 

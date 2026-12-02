@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveals();
   initFaqAccordion();
   initMobileStickyBar();
+  initAiPresetDemo();
 });
 
 /* --------------------------------------------------------------------------
@@ -96,10 +97,35 @@ function initDownloadLinks() {
 
   const hasApkUrl = Boolean(SMARTCART_CONFIG.apkDownloadUrl && SMARTCART_CONFIG.apkDownloadUrl.trim());
 
+  const toast = document.getElementById("download-toast");
+  const toastCloseBtn = document.getElementById("download-toast-close");
+  const toastGuideBtn = document.getElementById("download-toast-guide");
+  let toastTimer = null;
+
+  function showDownloadToast() {
+    if (!toast) return;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.hidden = true;
+    }, 9000);
+  }
+
+  toastCloseBtn?.addEventListener("click", () => {
+    if (toast) toast.hidden = true;
+    window.clearTimeout(toastTimer);
+  });
+
+  toastGuideBtn?.addEventListener("click", () => {
+    if (toast) toast.hidden = true;
+    window.clearTimeout(toastTimer);
+  });
+
   triggers.forEach((link) => {
     if (hasApkUrl) {
       link.setAttribute("href", SMARTCART_CONFIG.apkDownloadUrl.trim());
       link.setAttribute("download", SMARTCART_CONFIG.apkFileName);
+      link.addEventListener("click", showDownloadToast);
     } else {
       link.addEventListener("click", (event) => {
         event.preventDefault();
@@ -360,4 +386,68 @@ function initMobileStickyBar() {
   );
 
   observer.observe(hero);
+}
+
+/* --------------------------------------------------------------------------
+   7. Interactive AI Scenario Switcher (Bento Panel 2)
+   -------------------------------------------------------------------------- */
+function initAiPresetDemo() {
+  const tabs = Array.from(document.querySelectorAll(".ai-demo-tab"));
+  const promptEl = document.getElementById("ai-demo-prompt");
+  const resultsEl = document.getElementById("ai-demo-results");
+  if (!tabs.length || !promptEl || !resultsEl) return;
+
+  const PRESETS = {
+    bbq: {
+      prompt: '"על האש בשבת ל-8 חברים כולל סלטים ושתייה"',
+      items: [
+        "סטייק אנטריקוט וקבבים",
+        "פיתות טריות",
+        "חומוס, טחינה ומטבוחה",
+        "פחמים ומדליק פחמים"
+      ]
+    },
+    shabbat: {
+      prompt: '"ארוחת שישי משפחתית ל-6 סועדים עם סלמון וקינוח"',
+      items: [
+        "פילה סלמון טרי (1.2 ק\"ג)",
+        "חלות שבת טריות (2 יח')",
+        "עגבניות שרי, חסה ומלפפונים",
+        "יין לקידוש ועוגת שמרים"
+      ]
+    },
+    weekly: {
+      prompt: '"קנייה שבועית בסיסית לבית עם ילדים"',
+      items: [
+        "חלב 3% וקוטג' 5%",
+        "ביצים (תבנית 12)",
+        "לחם מלא וטחינה גולמית",
+        "פירות, ירקות וגבינה צהובה"
+      ]
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-ai-preset");
+      const preset = key ? PRESETS[key] : null;
+      if (!preset) return;
+
+      tabs.forEach((other) => {
+        const isActive = other === tab;
+        other.classList.toggle("is-active", isActive);
+        other.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      promptEl.textContent = preset.prompt;
+      resultsEl.replaceChildren(
+        ...preset.items.map((itemText) => {
+          const pill = document.createElement("span");
+          pill.className = "ai-gen-pill";
+          pill.textContent = itemText;
+          return pill;
+        })
+      );
+    });
+  });
 }
