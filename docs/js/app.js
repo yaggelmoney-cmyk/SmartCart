@@ -11,7 +11,7 @@
 const SMARTCART_CONFIG = {
   apkDownloadUrl: "https://github.com/yaggelmoney-cmyk/SmartCart/releases/latest/download/SmartCart.apk",
   apkFileName: "SmartCart.apk",
-  appVersion: "v1.0"
+  appVersion: "v1.3"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
