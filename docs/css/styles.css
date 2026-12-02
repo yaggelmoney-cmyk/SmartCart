@@ -2176,6 +2176,135 @@ p {
   color: var(--ink-on-dark);
 }
 
+/* ==========================================================================
+   Subtle Short Video Showcase (#video-demo)
+   ========================================================================== */
+
+.video-section-head {
+  text-align: center;
+  max-width: 58ch;
+  margin-inline: auto;
+  margin-block-end: var(--space-8);
+}
+
+.video-section-head .section-desc {
+  margin-inline: auto;
+}
+
+.video-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .video-showcase-grid {
+    grid-template-columns: minmax(0, 320px);
+    gap: var(--space-6);
+  }
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}
+
+.video-phone-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.promo-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #0E0E0E;
+}
+
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(180deg, rgba(14, 14, 14, 0.08) 0%, rgba(14, 14, 14, 0.36) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-smooth),
+              opacity var(--duration-fast) var(--ease-smooth);
+}
+
+.video-play-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-play-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--brand-green-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  transition: transform var(--duration-fast) var(--ease-expo),
+              background-color var(--duration-fast) var(--ease-smooth);
+}
+
+.video-play-overlay:hover .video-play-circle {
+  transform: scale(1.06);
+  background-color: #FFFFFF;
+}
+
+.video-duration-pill {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-end: 14px;
+  background-color: rgba(14, 14, 14, 0.78);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+}
+
+.video-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.video-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.video-card-sub {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  max-width: 30ch;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .phone-assembly,

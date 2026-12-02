@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initMobileStickyBar();
   initAiPresetDemo();
+  initPromoVideos();
 });
 
 /* --------------------------------------------------------------------------
@@ -448,6 +449,51 @@ function initAiPresetDemo() {
           return pill;
         })
       );
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   8. Subtle Short Video Showcase (Lazy Play + Single Active Video)
+   -------------------------------------------------------------------------- */
+function initPromoVideos() {
+  const frames = Array.from(document.querySelectorAll(".video-phone-frame"));
+  if (!frames.length) return;
+
+  const videos = frames
+    .map((frame) => frame.querySelector(".promo-video"))
+    .filter(Boolean);
+
+  frames.forEach((frame) => {
+    const video = frame.querySelector(".promo-video");
+    const overlay = frame.querySelector(".video-play-overlay");
+    if (!video || !overlay) return;
+
+    overlay.addEventListener("click", () => {
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
+      overlay.classList.add("is-hidden");
+      video.controls = true;
+      video.play().catch(() => {
+        overlay.classList.remove("is-hidden");
+      });
+    });
+
+    video.addEventListener("play", () => {
+      overlay.classList.add("is-hidden");
+      video.controls = true;
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+
+    video.addEventListener("ended", () => {
+      overlay.classList.remove("is-hidden");
     });
   });
 }
