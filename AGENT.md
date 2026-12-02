@@ -15,14 +15,18 @@ SmartCart/
 ├── SmartCart.zip             # READ-ONLY: Android app archive (excluded from Git)
 └── docs/                     # Static landing page (deployed automatically by Vercel)
     ├── index.html            # Hebrew (RTL) landing page
+    ├── privacy.html          # Hebrew (RTL) privacy policy page
+    ├── version.json          # Latest APK version & download URL manifest for in-app updates
     ├── css/
     │   ├── tokens.css        # Design tokens synced with app colors.xml
     │   └── styles.css        # RTL layout & component styles (CSS logical properties)
     ├── js/
-    │   └── app.js            # Central APK download config + showcase & FAQ logic
+    │   └── app.js            # Central APK download config + showcase, QR modal & FAQ logic
     └── assets/
         ├── logo-smartcart.png # Cropped transparent 256x256 web logo
-        └── favicon.png        # 64x64 favicon
+        ├── favicon.png        # 64x64 favicon
+        ├── og-smartcart.png   # 1200x630 WhatsApp / Open Graph preview image
+        └── qr-smartcart.png   # QR code pointing to latest SmartCart.apk release
 ```
 
 ---
@@ -45,8 +49,8 @@ SmartCart/
 
 ## 3. Update, Vercel & GitHub Releases Workflow
 
-- **GitHub Repository:** `yaggelmoney-cmyk/SmartCart` (main branch).
-- **Hosting:** Connected to **Vercel** (`vercel.json` sets `outputDirectory` to `docs`). Pushing to `main` automatically updates the live site.
+- **GitHub Repository:** `yaggelmoney-cmyk/SmartCart` (`main` branch).
+- **Live Site (Vercel):** `https://smartcart-app-chi.vercel.app/` (`vercel.json` sets `outputDirectory` to `docs`). Pushing to `main` automatically updates the live site.
 - **APK Distribution:** Hosted via **GitHub Releases** (`https://github.com/yaggelmoney-cmyk/SmartCart/releases/latest/download/SmartCart.apk`).
 
 1. **Local First:** Make all requested edits locally inside `docs/` and test locally (`python -m http.server 8080 --directory docs`).
@@ -63,16 +67,17 @@ All download buttons on the landing page (`.js-apk-download`) and version badges
 
 ```js
 const SMARTCART_CONFIG = {
-  apkDownloadUrl: "", // Set to: "https://github.com/yaggelmoney-cmyk/SmartCart/releases/latest/download/SmartCart.apk"
+  apkDownloadUrl: "https://github.com/yaggelmoney-cmyk/SmartCart/releases/latest/download/SmartCart.apk",
   apkFileName: "SmartCart.apk",
   appVersion: "v1.0"
 };
 ```
 
-- **When a new APK is provided:**
-  1. Upload it as a new GitHub Release asset named `SmartCart.apk` (e.g., `gh release create v1.1 path/to/SmartCart.apk --title "SmartCart v1.1"`).
-  2. Update `appVersion` in `docs/js/app.js` (and `apkDownloadUrl` if not yet set).
-  3. Commit and push `docs/js/app.js` after user approval so Vercel updates the version badge on the live site.
+- **When a new APK is provided (e.g., `v1.1`):**
+  1. Ensure the source file is named `SmartCart.apk` (copy to a temporary path if needed, and delete any temporary copy afterward) so the Release asset is always named `SmartCart.apk`.
+  2. Create a new GitHub Release: `gh release create v1.1 path/to/SmartCart.apk --title "SmartCart v1.1" --notes "..."`.
+  3. Update `appVersion` in `docs/js/app.js` AND `version` / `versionTag` / `notes` in `docs/version.json`.
+  4. Commit and push `docs/js/app.js` and `docs/version.json` after user approval so Vercel updates the live site and version manifest automatically.
 
 ---
 
