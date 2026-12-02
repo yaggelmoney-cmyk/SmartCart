@@ -9,7 +9,7 @@
  * יורידו את הקובץ ישירות בלחיצה.
  */
 const SMARTCART_CONFIG = {
-  apkDownloadUrl: "", // Placeholder — הזן כאן את הקישור לקובץ ה-APK
+  apkDownloadUrl: "https://github.com/yaggelmoney-cmyk/SmartCart/releases/latest/download/SmartCart.apk",
   apkFileName: "SmartCart.apk",
   appVersion: "v1.0"
 };
