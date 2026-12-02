@@ -15,6 +15,7 @@ const SMARTCART_CONFIG = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  initCleanNavigation();
   initDownloadLinks();
   initPhoneShowcaseLoop();
   initScrollProgressAndParallax();
@@ -22,6 +23,61 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initMobileStickyBar();
 });
+
+/* --------------------------------------------------------------------------
+   0. Clean Navigation (Scroll to top on logo, smooth scroll without URL hash)
+   -------------------------------------------------------------------------- */
+function initCleanNavigation() {
+  document.querySelectorAll(".js-scroll-top").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  });
+
+  const navLinks = Array.from(document.querySelectorAll(".js-nav-scroll"));
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
+      if (!targetId || !targetId.startsWith("#")) return;
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      event.preventDefault();
+      const headerOffset = 84;
+      const topPos = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(topPos, 0), behavior: "smooth" });
+
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  });
+
+  // Highlight active section pill in header navigation
+  const sections = ["why-smartcart", "features", "install-guide", "faq"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if (sections.length && "IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const activeHref = `#${entry.target.id}`;
+          document.querySelectorAll(".nav-links a").forEach((a) => {
+            a.classList.toggle("is-current", a.getAttribute("href") === activeHref);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
+}
 
 /* --------------------------------------------------------------------------
    1. Direct APK Download Links + Accessible Placeholder Modal

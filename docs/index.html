@@ -3,9 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartCart — קניות לבית, בלי טלפונים מהסופר</title>
-  <meta name="description" content="SmartCart לאנדרואיד: סל קניות משותף שמתעדכן בזמן אמת, שיתוף קוד בוואטסאפ, עוזר AI שבונה רשימות ומפת סופרמרקטים קרובים.">
+  <title>SmartCart — רשימת הקניות שכולם רואים בזמן אמת</title>
+  <meta name="description" content="בלי הודעות מפוזרות בוואטסאפ ובלי לקנות חלב פעמיים. SmartCart מחברת את כל בני הבית לאותו סל קניות בסנכרון מיידי, בונה רשימות עם AI ומנווטת לסופר הקרוב.">
   <meta name="theme-color" content="#171717">
+  <link rel="canonical" href="https://smartcart-app-chi.vercel.app/">
+
+  <!-- WhatsApp / Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="SmartCart">
+  <meta property="og:url" content="https://smartcart-app-chi.vercel.app/">
+  <meta property="og:title" content="SmartCart — רשימת הקניות שכולם רואים בזמן אמת">
+  <meta property="og:description" content="סל קניות משותף לבית בסנכרון מיידי, שיתוף קוד בוואטסאפ, עוזר AI שבונה רשימות ומפת חנויות קרובות לאנדרואיד.">
+  <meta property="og:image" content="https://smartcart-app-chi.vercel.app/assets/og-smartcart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="לוגו SmartCart — אפליקציית קניות משותפת וחכמה לאנדרואיד">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SmartCart — רשימת הקניות שכולם רואים בזמן אמת">
+  <meta name="twitter:description" content="בלי הודעות מפוזרות בוואטסאפ ובלי לקנות חלב פעמיים. הורדה ישירה לאנדרואיד.">
+  <meta name="twitter:image" content="https://smartcart-app-chi.vercel.app/assets/og-smartcart.png">
+
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,17 +42,17 @@
   <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="SmartCart דף הבית">
+      <a class="brand-link js-scroll-top" href="./" aria-label="SmartCart — חזרה לראש הדף">
         <img class="brand-logo" src="./assets/logo-smartcart.png" alt="לוגו SmartCart" width="40" height="40" fetchpriority="high">
         <span class="brand-name" dir="ltr">SmartCart</span>
       </a>
 
       <nav aria-label="ניווט ראשי">
         <ul class="nav-links">
-          <li><a href="#why-smartcart">לפני ואחרי</a></li>
-          <li><a href="#features">איך זה עובד</a></li>
-          <li><a href="#install-guide">התקנה</a></li>
-          <li><a href="#faq">שאלות נפוצות</a></li>
+          <li><a class="js-nav-scroll" href="#why-smartcart">למה SmartCart</a></li>
+          <li><a class="js-nav-scroll" href="#features">יכולות</a></li>
+          <li><a class="js-nav-scroll" href="#install-guide">איך מתקינים</a></li>
+          <li><a class="js-nav-scroll" href="#faq">שאלות נפוצות</a></li>
         </ul>
       </nav>
 
@@ -72,8 +90,8 @@
               <span>הורדה לאנדרואיד (<span class="ltr-isolate">APK · <span class="js-app-version">v1.0</span></span>)</span>
             </a>
 
-            <a class="btn btn-ghost" href="#install-guide">
-              <span>איך מתקינים ב-<span class="ltr-isolate">30</span> שניות</span>
+            <a class="btn btn-ghost js-nav-scroll" href="#install-guide">
+              <span>מדריך התקנה מהיר</span>
             </a>
           </div>
 
@@ -498,29 +516,35 @@
       </div>
     </section>
 
-    <!-- Section 4: Direct APK Install Guide -->
+    <!-- Section 4: Expanded Direct APK Install Guide -->
     <section class="section section-subtle" id="install-guide">
       <div class="container">
         <div data-reveal>
-          <p class="section-kicker">התקנה מהירה</p>
-          <h2 class="section-title">שלושה צעדים וזה על הטלפון</h2>
+          <p class="section-kicker">מדריך התקנה ישירה לאנדרואיד</p>
+          <h2 class="section-title">מתקינים את SmartCart במכשיר תוך פחות מדקה</h2>
+          <p class="section-desc">מכיוון שהאפליקציה מופצת בהורדה ישירה ולא דרך חנות Play, אנדרואיד מבקשת אישור חד-פעמי קצר. כך עושים את זה ב-4 צעדים פשוטים:</p>
         </div>
 
         <ol class="steps-grid">
           <li class="step-card" data-reveal data-reveal-delay="1">
             <div class="step-index ltr-isolate">01</div>
             <h3 class="step-title">מורידים את הקובץ</h3>
-            <p class="step-desc">לוחצים על כפתור ההורדה ושומרים את <span class="ltr-isolate">SmartCart.apk</span> במכשיר.</p>
+            <p class="step-desc">לוחצים על כפתור ההורדה ושומרים את <span class="ltr-isolate">SmartCart.apk</span>. בסיום ההורדה הוא יופיע בווילון ההתראות או בתיקיית ההורדות.</p>
           </li>
           <li class="step-card" data-reveal data-reveal-delay="2">
             <div class="step-index ltr-isolate">02</div>
-            <h3 class="step-title">מאשרים התקנה</h3>
-            <p class="step-desc">פותחים את הקובץ מההתראות ומאשרים התקנה באנדרואיד בלחיצה אחת.</p>
+            <h3 class="step-title">מאשרים מקור דפדפן</h3>
+            <p class="step-desc">פותחים את הקובץ. אם אנדרואיד מבקשת הרשאה, מפעילים את המתג <strong>«אפשר התקנה ממקור זה»</strong> וחוזרים צעד אחד אחורה.</p>
           </li>
           <li class="step-card" data-reveal data-reveal-delay="3">
             <div class="step-index ltr-isolate">03</div>
-            <h3 class="step-title">פותחים סל ומשתפים</h3>
-            <p class="step-desc">יוצרים סל ראשון, שולחים קוד בוואטסאפ ומתחילים לסמן יחד בזמן אמת.</p>
+            <h3 class="step-title">מאשרים התקנה במסך האבטחה</h3>
+            <p class="step-desc">אם קופצת אזהרת אבטחה רגילה של <span class="ltr-isolate">Play Protect</span>, לוחצים על <strong>«פרטים נוספים»</strong> ואז על <strong>«התקן בכל זאת»</strong>.</p>
+          </li>
+          <li class="step-card" data-reveal data-reveal-delay="4">
+            <div class="step-index ltr-isolate">04</div>
+            <h3 class="step-title">פותחים סל ומשתפים קוד</h3>
+            <p class="step-desc">נכנסים לאפליקציה, יוצרים סל קניות ראשון ושולחים את קוד ההצטרפות לבני הבית ישירות בוואטסאפ.</p>
           </li>
         </ol>
 
@@ -533,8 +557,13 @@
             </svg>
           </span>
           <div>
-            <strong class="install-notice-title">הופיעה אזהרת אבטחה של <span class="ltr-isolate">Google Play Protect</span>?</strong>
-            <p class="install-notice-text">זו התראה רגילה של אנדרואיד עבור אפליקציות שמותקנות ישירות מקובץ <span class="ltr-isolate">APK</span> מחוץ לחנות. פשוט לחצו על <strong>«פרטים נוספים»</strong> ואז על <strong>«התקן בכל זאת»</strong> כדי להשלים את ההתקנה.</p>
+            <strong class="install-notice-title">למה הטלפון מציג אזהרת <span class="ltr-isolate">Google Play Protect</span>?</strong>
+            <p class="install-notice-text">זו התראה אוטומטית שמופיעה על כל קובץ APK שמורידים ישירות מהאינטרנט ולא מחנות Google Play. כדי להמשיך בהתקנה לחצו לפי הסדר:</p>
+            <div class="install-notice-steps" aria-hidden="true">
+              <span class="install-action-pill">1. פרטים נוספים</span>
+              <span>←</span>
+              <span class="install-action-pill is-green">2. התקן בכל זאת</span>
+            </div>
           </div>
         </div>
 
@@ -665,10 +694,10 @@
     <div class="container footer-inner">
       <span><strong dir="ltr">SmartCart</strong> · רשימת קניות משותפת וחכמה לאנדרואיד</span>
       <div class="footer-links">
-        <a href="#why-smartcart">לפני ואחרי</a>
-        <a href="#features">איך זה עובד</a>
-        <a href="#install-guide">התקנה</a>
-        <a href="#faq">שאלות נפוצות</a>
+        <a class="js-nav-scroll" href="#why-smartcart">למה SmartCart</a>
+        <a class="js-nav-scroll" href="#features">יכולות</a>
+        <a class="js-nav-scroll" href="#install-guide">התקנה</a>
+        <a class="js-nav-scroll" href="#faq">שאלות נפוצות</a>
       </div>
     </div>
   </footer>
