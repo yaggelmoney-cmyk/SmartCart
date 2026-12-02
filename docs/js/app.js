@@ -17,6 +17,7 @@ const SMARTCART_CONFIG = {
 document.addEventListener("DOMContentLoaded", () => {
   initCleanNavigation();
   initDownloadLinks();
+  initQrModal();
   initPhoneShowcaseLoop();
   initScrollProgressAndParallax();
   initScrollReveals();
@@ -145,6 +146,43 @@ function initDownloadLinks() {
   confirmBtn?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (event) => {
     if (event.target === modal) closeModal();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   1B. Desktop QR Download Modal (Accessible Focus Trap + Escape)
+   -------------------------------------------------------------------------- */
+function initQrModal() {
+  const openBtn = document.getElementById("open-qr-btn");
+  const modal = document.getElementById("qr-download-modal");
+  const closeBtn = document.getElementById("qr-close-btn");
+  const confirmBtn = document.getElementById("qr-confirm-btn");
+  if (!openBtn || !modal) return;
+
+  function openQr() {
+    modal.hidden = false;
+    closeBtn?.focus();
+    document.addEventListener("keydown", onQrKeydown);
+  }
+
+  function closeQr() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.removeEventListener("keydown", onQrKeydown);
+    openBtn.focus();
+  }
+
+  function onQrKeydown(event) {
+    if (event.key === "Escape") {
+      closeQr();
+    }
+  }
+
+  openBtn.addEventListener("click", openQr);
+  closeBtn?.addEventListener("click", closeQr);
+  confirmBtn?.addEventListener("click", closeQr);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeQr();
   });
 }
 
